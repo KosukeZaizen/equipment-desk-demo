@@ -40,6 +40,17 @@ button.person-link{font:inherit;font-weight:700;color:#17615b;background:none;pa
 .staff-trigger:hover,.staff-option:hover,.staff-option[aria-current="true"]{background:#e6f1f4;color:#173345}
 .staff-choice .staff-thumb{width:32px;height:32px}
 .staff-choice .staff-label{overflow-wrap:anywhere}
+
+#transaction-result{width:min(460px,calc(100% - 24px))}
+#transaction-result .dialog-bar h2{font-size:1.15rem}
+.result-fields{display:grid;gap:9px;margin:0 0 16px}
+.result-fields div{display:grid;grid-template-columns:7rem 1fr;gap:6px;padding:7px 9px;background:#f2f7fb;border-radius:7px}
+.result-fields div[hidden]{display:none}
+.result-fields dt{color:#455a70}.result-fields dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.result-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.card.result-target{outline:3px solid #2167ca;outline-offset:-3px;animation:result-pulse 1.2s ease-in-out 3}
+@keyframes result-pulse{0%,100%{box-shadow:0 0 0 2px #2b74dc38}50%{box-shadow:0 0 0 7px #2b74dc55}}
+@media(prefers-reduced-motion:reduce){.card.result-target{animation:none;box-shadow:none}}
 </style></head><body><main>
 <header><div><small>Asset operations</small><h1>Equipment Desk</h1><p>Find, check out, and return shared office equipment.</p></div><div class="header-actions"><a class="history-link" href="#employees">Employees ↓</a><a class="history-link" href="#history">Activity history ↓</a><button class="soft" id="reset" type="button">Reset</button></div></header><p id="storage-warning" role="status" hidden>Browser storage is unavailable. Changes will be lost when this page reloads.</p>
 <div class="stats" id="stats" aria-label="Inventory summary"></div>
@@ -55,6 +66,7 @@ button.person-link{font:inherit;font-weight:700;color:#17615b;background:none;pa
 <h3 id="profile-loans-title">Current loans</h3><ul id="profile-loans" aria-labelledby="profile-loans-title"></ul>
 <h3 id="profile-activity-title">Recent activity</h3><ul id="profile-activity" aria-labelledby="profile-activity-title"></ul>
 <section class="reminder" id="reminder" aria-labelledby="reminder-title" hidden><h3 id="reminder-title">Overdue return reminder</h3><p>This is a draft. No email will be sent.</p><label class="field">Email draft<textarea id="reminder-draft" rows="6" readonly></textarea></label><button class="soft" id="copy-reminder" type="button">Copy draft</button><p class="muted" id="copy-status" role="status"></p></section><div class="actions"><button class="soft" id="profile-close" type="button">Close</button></div></div></dialog>
+<dialog class="app-dialog" id="transaction-result" aria-labelledby="result-title" aria-describedby="result-note"><div class="dialog-bar"><h2 id="result-title"></h2><button class="dialog-dismiss" type="button" aria-label="Close dialog" data-dismiss><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"><path d="M5 5L15 15M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div><div class="dialog-content"><dl class="result-fields"><div><dt>Item</dt><dd id="result-item"></dd></div><div id="result-borrower-row"><dt>Borrower</dt><dd id="result-borrower"></dd></div><div><dt>Status</dt><dd id="result-status"></dd></div><div id="result-due-row"><dt>Return due</dt><dd id="result-due"></dd></div></dl><p id="result-note" class="muted"></p><div class="result-actions"><button type="button" id="result-done" class="soft" autofocus>Done</button><button type="button" id="result-view">View item</button></div></div></dialog>
 </main><script>
 'use strict';
 const groups={
@@ -304,6 +316,44 @@ function render(){
  renderHistory();
 }
 function open(a){current=a;mode=state.loans[a.id]?'return':'checkout';const l=state.loans[a.id];$('dialog-title').textContent=l?'Return equipment':'Check out equipment';$('dialog-item').textContent=a.id+' · '+a.name+(l?' · Borrowed by '+l.person:'');$('loan-fields').hidden=!!l;$('borrower').required=!l;$('due').required=!l;$('borrower').value='';$('due').min=date();$('due').value=date(1);$('operator').value=operators[0];$('error').textContent='';$('confirm').textContent=l?'Confirm return':'Confirm checkout';closeStaffChoices();syncStaffControl();syncOperatorPhoto();$('dialog').showModal();(l?$('confirm'):$('borrower')).focus();}
+let lastResultAsset=null, resultJumping=false;
+const resultDialog=$('transaction-result');
+function showTransactionResult(a,kind,record,stored){
+ lastResultAsset=a;resultJumping=false;
+ $('result-title').textContent=kind==='return'?'Return complete':kind==='clear'?'Inspection hold cleared':labels.loaned==='Rented out'?'Rental complete':'Checkout complete';
+ $('result-item').textContent=a.id+' · '+a.name;
+ $('result-borrower-row').hidden=!record.person;
+ $('result-borrower').textContent=record.person||'';
+ $('result-status').textContent=labels[status(a)];
+ $('result-due-row').hidden=kind!=='checkout';
+ $('result-due').textContent=kind==='checkout'?pretty(record.due):'';
+ $('result-note').textContent=stored?'Your filters are unchanged. Choose View item to see the updated card.':'Updated for this session. Browser storage is unavailable.';
+ resultDialog.showModal();
+ $('result-done').focus();
+}
+$('result-done').onclick=()=>resultDialog.close();
+resultDialog.addEventListener('close',()=>{
+ if(resultJumping||!lastResultAsset)return;
+ const card=document.getElementById('asset-'+lastResultAsset.id);
+ (card||$('search')).focus({preventScroll:true});
+});
+$('result-view').onclick=()=>{
+ const a=lastResultAsset;if(!a)return;
+ resultJumping=true;resultDialog.close();
+ $('filter').value=status(a);
+ render();
+ let card=document.getElementById('asset-'+a.id);
+ if(!card){
+  $('search').value='';
+  if($('category'))$('category').value='all';
+  render();card=document.getElementById('asset-'+a.id);
+ }
+ if(!card)return;
+ card.classList.add('result-target');card.focus({preventScroll:true});
+ const top=window.scrollY+card.getBoundingClientRect().top-$('tools').getBoundingClientRect().height-24;
+ window.scrollTo({top:Math.max(0,top),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ setTimeout(()=>card.classList.remove('result-target'),3800);
+};
 $('operation').onsubmit=e=>{
  e.preventDefault();if(!current)return;
  const a=current,by=$('operator').value,at=new Date().toISOString();
@@ -318,8 +368,9 @@ $('operation').onsubmit=e=>{
   loandata=state.loans[a.id]={person,due};line=a.id+' checked out to '+person+'.';
  }
  state.history.unshift({kind:mode,id:a.id,person:loandata.person,due:loandata.due,by,at});
- $('dialog').close();current=null;save();render();$('notice').textContent=line;
- const btn=[...$('grid').querySelectorAll('button')].find(b=>['Return '+a.id,'Check out '+a.id].includes(b.getAttribute('aria-label')));(btn||$('search')).focus();
+ const completedKind=mode;
+ $('dialog').close();current=null;const stored=save();render();$('notice').textContent=line;
+ showTransactionResult(a,completedKind,loandata,stored);
 };
 $('cancel').onclick=()=>$('dialog').close();
 document.querySelectorAll('[data-dismiss]').forEach(button=>{button.onclick=()=>button.closest('dialog').close();});
