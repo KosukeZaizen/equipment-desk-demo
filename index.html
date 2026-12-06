@@ -30,6 +30,16 @@ button.person-link{font:inherit;font-weight:700;color:#17615b;background:none;pa
 .staff-thumb[hidden]{display:none}
 .staff-person{display:flex;align-items:center;gap:7px}
 .staff-person .staff-thumb{width:30px;height:30px}
+
+.staff-choice{display:grid;gap:6px}
+.staff-choice [hidden]{display:none}
+.staff-trigger,.staff-option{display:flex;align-items:center;gap:9px;width:100%;min-height:43px;padding:6px 9px;text-align:left;border:1px solid #c8d7df;border-radius:9px;color:#173345;background:#fff;font:inherit}
+.staff-trigger::after{content:'▾';margin-left:auto}
+.staff-trigger[aria-expanded="true"]::after{content:'▴'}
+.staff-options{display:grid;gap:3px;max-height:195px;max-height:min(195px,45vh);overflow:auto;overscroll-behavior:contain;padding:4px;border:1px solid #c8d7df;border-radius:9px;background:#f6f9fb}
+.staff-trigger:hover,.staff-option:hover,.staff-option[aria-current="true"]{background:#e6f1f4;color:#173345}
+.staff-choice .staff-thumb{width:32px;height:32px}
+.staff-choice .staff-label{overflow-wrap:anywhere}
 </style></head><body><main>
 <header><div><small>Asset operations</small><h1>Equipment Desk</h1><p>Find, check out, and return shared office equipment.</p></div><div class="header-actions"><a class="history-link" href="#employees">Employees ↓</a><a class="history-link" href="#history">Activity history ↓</a><button class="soft" id="reset" type="button">Reset</button></div></header><p id="storage-warning" role="status" hidden>Browser storage is unavailable. Changes will be lost when this page reloads.</p>
 <div class="stats" id="stats" aria-label="Inventory summary"></div>
@@ -40,7 +50,7 @@ button.person-link{font:inherit;font-weight:700;color:#17615b;background:none;pa
 <p id="notice" role="status"></p><div class="grid" id="grid" aria-label="Equipment inventory"></div></section>
 <section class="history employees" id="employees" aria-labelledby="employees-title"><div class="history-heading"><h2 id="employees-title">Employees</h2><p class="muted" id="employee-count" aria-live="polite"></p></div><label class="field">Search employees<input type="search" id="employee-search" placeholder="Search by name, department, ID, or email"></label><div class="staff-grid" id="employee-list"></div></section><section class="history" id="history" aria-labelledby="history-title"><div class="history-heading"><h2 id="history-title">Activity history</h2><p class="muted" id="history-count" aria-live="polite"></p></div><ul id="logs"></ul><button type="button" class="soft" id="show-history" aria-controls="logs" aria-expanded="false" hidden>Show all activity</button></section>
 <footer class="muted"><span>Changes are saved in this browser.</span><a href="PHOTO-CREDITS.html">Photo credits</a></footer>
-<dialog class="app-dialog" aria-labelledby="dialog-title" id="dialog"><div class="dialog-bar"><h2 id="dialog-title"></h2><button class="dialog-dismiss" type="button" aria-label="Close dialog" data-dismiss><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"><path d="M5 5L15 15M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div><div class="dialog-content"><form id="operation"><p id="dialog-item"></p><div id="loan-fields"><div class="field"><label for="borrower">Borrower</label><select id="borrower"><option value="">Select an employee</option></select></div><label class="field">Return due date<input type="date" id="due"></label></div><div class="field"><label for="operator">Processed by</label><div class="staff-choice"><select id="operator" required></select><img id="operator-portrait" class="staff-thumb" alt="" width="52" height="52" hidden></div></div><p class="warn" id="error" role="alert"></p><div class="actions"><button type="button" class="soft" id="cancel">Cancel</button><button type="submit" id="confirm"></button></div></form></div></dialog>
+<dialog class="app-dialog" aria-labelledby="dialog-title" id="dialog"><div class="dialog-bar"><h2 id="dialog-title"></h2><button class="dialog-dismiss" type="button" aria-label="Close dialog" data-dismiss><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"><path d="M5 5L15 15M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div><div class="dialog-content"><form id="operation"><p id="dialog-item"></p><div id="loan-fields"><div class="field"><label for="borrower">Borrower</label><select id="borrower"><option value="">Select an employee</option></select></div><label class="field">Return due date<input type="date" id="due"></label></div><div class="field"><label for="operator">Processed by</label><div class="staff-choice"><select id="operator" required></select><button id="staff-trigger" class="staff-trigger" type="button" aria-expanded="false" aria-controls="staff-options" hidden><img id="operator-portrait" class="staff-thumb" alt="" width="32" height="32" hidden><span id="staff-value" class="staff-label"></span></button><div id="staff-options" class="staff-options" role="group" aria-label="Staff choices" hidden></div></div></div><p class="warn" id="error" role="alert"></p><div class="actions"><button type="button" class="soft" id="cancel">Cancel</button><button type="submit" id="confirm"></button></div></form></div></dialog>
 <dialog class="profile app-dialog" id="profile" aria-labelledby="profile-name"><div class="dialog-bar"><p>Employee profile</p><button class="dialog-dismiss" type="button" aria-label="Close dialog" data-dismiss><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"><path d="M5 5L15 15M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div><div class="dialog-content"><div class="profile-top"><img id="profile-photo" alt="" width="78" height="78"><div><h2 id="profile-name" tabindex="-1" autofocus></h2><p class="muted" id="profile-dept"></p></div></div><dl><div><dt>Employee ID</dt><dd id="profile-id"></dd></div><div><dt>Hire date</dt><dd id="profile-hire"></dd></div><div class="profile-email"><dt>Work email</dt><dd id="profile-email"></dd></div></dl>
 <h3 id="profile-loans-title">Current loans</h3><ul id="profile-loans" aria-labelledby="profile-loans-title"></ul>
 <h3 id="profile-activity-title">Recent activity</h3><ul id="profile-activity" aria-labelledby="profile-activity-title"></ul>
@@ -203,6 +213,44 @@ const staffPhotos = new Map([["Angelika Y. Dañas","data:image/jpeg;base64,/9j/4
 function syncOperatorPhoto(){const preview=$('operator-portrait'),photo=staffPhotos.get($('operator').value);preview.hidden=!photo;if(photo)preview.src=photo;else preview.removeAttribute('src');}
 $('operator').addEventListener('change',syncOperatorPhoto);
 for(const name of operators){const opt=add($('operator'),'option',name);opt.value=name;}
+const staffInput=$('operator'), staffTrigger=$('staff-trigger'), staffOptions=$('staff-options');
+const staffButtons=operators.map(name=>{
+ const option=add(staffOptions,'button',undefined,'staff-option');
+ option.type='button';
+ const source=staffPhotos.get(name);
+ if(source){const portrait=add(option,'img',undefined,'staff-thumb');portrait.src=source;portrait.alt='';portrait.width=32;portrait.height=32;}
+ add(option,'span',name,'staff-label');
+ option.onclick=()=>{staffInput.value=name;staffInput.dispatchEvent(new Event('change'));closeStaffChoices();staffTrigger.focus();};
+ return option;
+});
+function closeStaffChoices(){staffOptions.hidden=true;staffTrigger.setAttribute('aria-expanded','false');}
+function openStaffChoices(index){
+ staffOptions.hidden=false;staffTrigger.setAttribute('aria-expanded','true');
+ staffButtons[index]?.focus();
+}
+function syncStaffControl(){
+ const name=staffInput.value;
+ $('staff-value').textContent=name||'Select staff';
+ staffTrigger.setAttribute('aria-label','Processed by: '+(name||'Select staff'));
+ staffButtons.forEach((button,i)=>{if(operators[i]===name)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');});
+}
+staffTrigger.onclick=()=>{if(staffOptions.hidden)openStaffChoices(Math.max(0,operators.indexOf(staffInput.value)));else closeStaffChoices();};
+staffTrigger.addEventListener('keydown',e=>{
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const i=operators.indexOf(staffInput.value);openStaffChoices(i<0?(e.key==='ArrowUp'?staffButtons.length-1:0):i);}
+});
+staffOptions.addEventListener('keydown',e=>{
+ const i=staffButtons.indexOf(document.activeElement),last=staffButtons.length-1;
+ const index={ArrowDown:Math.min(last,i+1),ArrowUp:Math.max(0,i-1),Home:0,End:last}[e.key];
+ if(index!==undefined){e.preventDefault();staffButtons[index]?.focus();}
+});
+staffTrigger.parentElement.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!staffOptions.hidden){e.preventDefault();e.stopPropagation();closeStaffChoices();staffTrigger.focus();}
+});
+document.addEventListener('click',e=>{if(!staffTrigger.parentElement.contains(e.target))closeStaffChoices();});
+staffTrigger.parentElement.addEventListener('focusout',e=>{if(e.relatedTarget&&!staffTrigger.parentElement.contains(e.relatedTarget))closeStaffChoices();});
+staffInput.addEventListener('change',syncStaffControl);
+staffInput.hidden=true;staffInput.required=false;staffTrigger.hidden=false;
+
 const pretty=d=>new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',year:'numeric'}).format(new Date(d+'T12:00:00'));
 const dayNumber=d=>Date.parse(d+'T00:00:00Z')/86400000;
 function showOverdue(){
@@ -255,11 +303,11 @@ function render(){
  if(!shown.length)add($('grid'),'p','No matching equipment. Try another search or status.','muted');
  renderHistory();
 }
-function open(a){current=a;mode=state.loans[a.id]?'return':'checkout';const l=state.loans[a.id];$('dialog-title').textContent=l?'Return equipment':'Check out equipment';$('dialog-item').textContent=a.id+' · '+a.name+(l?' · Borrowed by '+l.person:'');$('loan-fields').hidden=!!l;$('borrower').required=!l;$('due').required=!l;$('borrower').value='';$('due').min=date();$('due').value=date(1);$('operator').value=operators[0];$('error').textContent='';$('confirm').textContent=l?'Confirm return':'Confirm checkout';syncOperatorPhoto();$('dialog').showModal();(l?$('confirm'):$('borrower')).focus();}
+function open(a){current=a;mode=state.loans[a.id]?'return':'checkout';const l=state.loans[a.id];$('dialog-title').textContent=l?'Return equipment':'Check out equipment';$('dialog-item').textContent=a.id+' · '+a.name+(l?' · Borrowed by '+l.person:'');$('loan-fields').hidden=!!l;$('borrower').required=!l;$('due').required=!l;$('borrower').value='';$('due').min=date();$('due').value=date(1);$('operator').value=operators[0];$('error').textContent='';$('confirm').textContent=l?'Confirm return':'Confirm checkout';closeStaffChoices();syncStaffControl();syncOperatorPhoto();$('dialog').showModal();(l?$('confirm'):$('borrower')).focus();}
 $('operation').onsubmit=e=>{
  e.preventDefault();if(!current)return;
  const a=current,by=$('operator').value,at=new Date().toISOString();
- if(!operators.includes(by)){$('error').textContent='Select the staff member processing this transaction.';return;}
+ if(!operators.includes(by)){$('error').textContent='Select the staff member processing this transaction.';staffTrigger.focus();return;}
  let line,loandata;
  if(mode==='return'){
   loandata=state.loans[a.id];if(!loandata)return;
