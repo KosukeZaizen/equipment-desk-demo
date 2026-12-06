@@ -1,0 +1,259 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Equipment Desk | Group 5 Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#15233c;font:16px/1.5 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:32px 24px}header{background:#132343;color:white;padding:28px 32px;border-radius:22px;display:flex;align-items:center;gap:24px;justify-content:space-between}header small{font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#b7cdfd}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,55px);line-height:1.15;margin:7px 0}header p{color:#d6e1f7}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 16px;background:#1649aa;color:white;font-weight:650}button.soft{background:#e7eefb;color:#16366c}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5486de;outline-offset:3px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.stat,.card,.tools,.history{background:#fff;border:1px solid #dfe6f0;border-radius:15px}.stat{padding:12px 18px}.stat b{display:block;font-size:29px}.stat span, .muted{color:#465873}.tools{padding:16px;display:flex;gap:14px;align-items:end}.field{display:grid;gap:5px;flex:1;font-weight:650}input,select{width:100%;min-height:44px;border:1px solid #acbad0;border-radius:8px;background:#fff;padding:8px 10px;color:inherit}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:15px 0}.card{overflow:hidden;display:flex;flex-direction:column}.art{display:block;width:100%;height:135px;background:#eaf0fb}.pad{padding:16px;display:grid;gap:6px;flex:1}.pad button{align-self:end;justify-self:start}.badge{border-radius:99px;font-size:.86rem;font-weight:750;padding:3px 9px;justify-self:start}.available{background:#e0f5ea;color:#20583f}.loaned{background:#e1ecff;color:#193e84}.overdue{background:#ffe6dd;color:#812e1e}.history{padding:16px;margin-top:18px}.history ul{margin:8px 0 0;padding-left:22px}.history li{margin:4px 0}#notice{min-height:28px;padding-top:7px;color:#174c39;font-weight:650}dialog{width:min(450px,calc(100% - 30px));border:0;border-radius:16px;padding:23px;color:#15233c;box-shadow:0 10px 70px #17294d55}dialog::backdrop{background:#101c35a0}dialog form{display:grid;gap:14px}.actions{display:flex;gap:10px;justify-content:end;flex-wrap:wrap}footer{margin:18px 0}.warn{color:#892e20}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){main{padding:14px 12px}header{padding:20px;display:grid}header button{justify-self:start}.tools{display:grid}.grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:8px}.stat span{font-size:.8rem}}
+ 
+:root{color-scheme:light;--ink:#142031;--soft:#edf2f7;--line:#dce5ee;--teal:#16605a}
+body{background:#edf2f7;color:var(--ink)}main{max-width:1320px;padding:24px 28px 40px}header{background:radial-gradient(ellipse at 78% 10%,#1b5761,transparent 52%),linear-gradient(115deg,#112236,#17364b);padding:30px 34px;min-height:154px}header small{color:#9fe1d3}h1{font-size:clamp(30px,4vw,49px)}header p{color:#e3edf3}header .soft{background:#f3f7fa;color:#172e42}
+.stats{gap:14px}.stat{position:relative;text-align:left;color:#182e43;padding:12px 18px;background:#fff;min-width:0;transition:background .18s,box-shadow .18s,transform .18s}.stat:hover{transform:translateY(-2px);box-shadow:0 7px 18px #11263b19}.stat .hint{color:#41647e;font-size:.84rem;display:block;margin-top:5px}.stat[aria-pressed=true]{border-color:#276d67;background:#edfaf6}.stat b{line-height:1.15;font-variant-numeric:tabular-nums}.stat[data-state=overdue] b{color:#a12727}
+.alert{border:1px solid #e7a0a0;border-left:5px solid #b82e36;border-radius:14px;background:#fff2f1;padding:14px 17px 10px;margin:0 0 24px;color:#761f25}.alert h2{font-size:1.2rem}.alert-summary{color:#78272a;margin-top:2px}.alert ul{padding:0;margin:8px 0 0;list-style:none;display:grid;gap:0}.alert li{display:grid;grid-template-columns:minmax(125px,1fr) minmax(145px,1.2fr) minmax(112px,.7fr) auto;gap:12px;align-items:center;padding:7px 0;border-top:1px solid #efd0ce;font-size:.92rem}.alert button{background:#fff;color:#861e25;border:1px solid #e7b1af;padding:5px 10px;font-size:.87rem}.alert .late{font-weight:750}.alert[hidden]{display:none}
+.inv-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px}.inv-head h2{font-size:1.45rem}.tools{position:sticky;top:0;z-index:5;box-shadow:0 6px 16px #11263b13;border-color:#cad9e5;padding:10px 14px;background:#fbfdff;align-items:end}#clear{white-space:nowrap;min-height:44px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6px}.card{transition:box-shadow .18s,transform .18s}.card:hover{transform:translateY(-2px);box-shadow:0 9px 22px #16344b18}.art{height:136px;object-fit:cover;background:#e0e9f1}.art[data-photo="PC-002"],.art[data-photo="PC-003"],.art[data-photo="PC-005"],.art[data-photo="PC-006"],.art[data-photo="PJ-002"],.art[data-photo="PJ-004"],.art[data-photo="AU-002"],.art[data-photo="AU-003"],.art[data-photo="AU-004"],.art[data-photo="WC-001"],.art[data-photo="WC-003"],.art[data-photo="WC-004"],.art[data-photo="KB-003"],.art[data-photo="KB-004"],.art[data-photo="MS-001"],.art[data-photo="MN-001"],.art[data-photo="MN-002"],.art[data-photo="MN-003"],.art[data-photo="MN-004"]{object-fit:contain; background:#eff4f8}.pad{align-content:start}.pad button{align-self:end;background:#195a55}.pad .asset-id{font:700 .78rem/1.4 ui-monospace,monospace;letter-spacing:.03em;color:#465d73}.pad .location{font-size:.83rem;color:#4d6075}.pad .loan{font-size:.88rem;color:#36495e}.pad h3{font-size:1.06rem}.card .pad{grid-template-rows:auto auto auto auto auto 1fr auto}.tools label{font-size:.92rem}.filters-flash{animation:flash .7s ease-out}@keyframes flash{from{box-shadow:0 0 0 4px #55bca366}to{box-shadow:0 6px 16px #11263b13}}.card.located{border-color:#3b917e;box-shadow:0 0 0 3px #79bdaa73;animation:locate .8s ease-out}@keyframes locate{from{background:#d3f4e9}to{background:#fff}}.grid.enter{animation:appear .2s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}footer{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}footer a{color:#154f71}#notice{min-height:26px;font-size:.91rem;padding:5px 0}#inventory-title:focus{outline:none}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:790px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.alert li{grid-template-columns:1fr 1fr}.alert li button{justify-self:start}}@media(max-width:560px){main{padding:12px}.stats{gap:6px}.stat{padding:9px 7px}.stat .hint{font-size:.7rem}.tools{display:grid;grid-template-columns:1fr auto;gap:6px;padding:7px}.tools .field:first-child{grid-column:1/-1}.tools .field{gap:2px}.tools input,.tools select{min-height:37px}.tools #clear{min-height:37px;padding:4px 10px}.grid{grid-template-columns:1fr}.inv-head{align-items:start}.alert{padding:9px}.alert li{gap:4px 9px}.art{height:165px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+header .header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header .history-link{border:1px solid #b9dfdf80;border-radius:9px;padding:9px 13px;color:#efffff;text-decoration:none;font-weight:650}header .history-link:hover,header .history-link:focus-visible{background:#ffffff19}.history{scroll-margin-top:14px;padding:clamp(14px,2vw,23px)}.history-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.history-heading .muted{font-size:.9rem}.history ul{padding:0;list-style:none;margin:10px 0 0}.history li{display:grid;grid-template-columns:165px minmax(130px,1.1fr) minmax(140px,1fr) minmax(155px,1fr);gap:8px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line);margin:0}.history li.legacy{display:block}.history .badge{white-space:nowrap}.history .event-time{font-size:.84rem}.history .event-item strong,.history .event-person strong,.history .event-staff strong{display:block}.history .event-meta{font-size:.8rem;color:#465873}.history button{margin-top:12px}.history button[hidden],#storage-warning[hidden]{display:none}#storage-warning{background:#fff4e7;border:1px solid #dfbb90;color:#7e4719;border-radius:10px;margin:14px 0 0;padding:10px 12px}
+@media(max-width:740px){.history li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}@media(max-width:390px){header .header-actions{gap:7px}.history li{gap:5px 9px}.history .event-meta{font-size:.77rem}}
+button.person-link{font:inherit;font-weight:700;color:#17615b;background:none;padding:0;border-radius:4px;text-align:left;display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}button.person-link:hover .person-name{text-decoration:underline;text-underline-offset:2px}.alert .person-link{border:0;color:#761f25}.person-avatar{width:28px;height:28px;flex:0 0 auto;border-radius:50%;object-fit:cover;object-position:center 42%;background:#e1ecea;color:#234944}.pad .person-link{font-size:.88rem}.employees{scroll-margin-top:14px}.employees .field{max-width:355px;margin-top:9px}.staff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}.staff-grid .person-link{width:100%;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;flex-wrap:nowrap}.staff-grid .person-link:hover{background:#edf8f5;border-color:#9bc9c3}.staff-grid .person-avatar{width:38px;height:38px}.person-link .person-meta{display:block;color:#465873;font-weight:500;font-size:.79rem}.profile{width:min(590px,calc(100% - 24px));max-height:calc(100% - 30px)}.profile-top{display:flex;align-items:center;gap:15px}.profile-top img{width:78px;height:78px;border-radius:15px;object-fit:cover;object-position:center 42%;background:#e1ecea}.profile-top h2{line-height:1.2}.profile dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.profile dl div{background:#edf5f4;padding:8px 11px;border-radius:9px}.profile dt{font-size:.8rem;color:#465873}.profile dd{margin:2px 0 0;font-weight:700}.profile ul{padding:0;list-style:none;margin:6px 0 14px}.profile li{border-bottom:1px solid var(--line);padding:6px 0;font-size:.88rem}.profile li button{margin-left:6px;padding:4px 7px;font-size:.79rem}.profile h3{font-size:1rem}.profile .overdue-note{color:#99232c;font-weight:700}.profile .actions{margin-top:12px}.event-person .person-link,.event-staff .person-link{font-size:.93rem}.event-person .event-meta,.event-staff .event-meta{display:block;margin-top:2px}@media(max-width:740px){.staff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.staff-grid{grid-template-columns:1fr}}
+.alert .row-actions{display:flex;gap:6px;flex-wrap:wrap}.profile dl .profile-email{grid-column:1/-1}.profile-email dd{overflow-wrap:anywhere;font-size:.9rem}.reminder{margin-top:14px;border:1px solid #e9baba;background:#fff6f5;padding:12px;border-radius:12px}.reminder[hidden]{display:none}.reminder textarea{width:100%;min-height:132px;resize:vertical;border:1px solid #bdc9d6;border-radius:8px;padding:8px 10px;color:inherit;background:#fff;font:inherit;font-size:.87rem;font-weight:400}.reminder p{font-size:.82rem;margin:3px 0}.reminder button{margin-top:6px}
+</style></head><body><main>
+<header><div><small>Asset operations</small><h1>Equipment Desk</h1><p>Find, check out, and return shared office equipment.</p></div><div class="header-actions"><a class="history-link" href="#employees">Employees ↓</a><a class="history-link" href="#history">Activity history ↓</a><button class="soft" id="reset" type="button">Reset</button></div></header><p id="storage-warning" role="status" hidden>Browser storage is unavailable. Changes will be lost when this page reloads.</p>
+<div class="stats" id="stats" aria-label="Inventory summary"></div>
+<section class="alert" id="overdue" aria-labelledby="overdue-title" hidden><h2 id="overdue-title">Overdue returns</h2><p class="alert-summary" id="overdue-summary"></p><ul id="overdue-list"></ul></section>
+<section aria-labelledby="inventory-title" class="inventory" id="inventory">
+<div class="inv-head"><h2 id="inventory-title" tabindex="-1">Equipment inventory</h2><p id="result-count" class="muted" aria-live="polite"></p></div>
+<section class="tools" id="tools" aria-label="Find equipment"><label class="field">Search equipment<input type="search" id="search" placeholder="Try a name, asset ID, brand, or color"></label><label class="field">Status<select id="filter"><option value="all">All statuses</option><option value="available">Available</option><option value="loaned">Checked out</option><option value="overdue">Overdue</option></select></label><button class="soft" id="clear" type="button">Clear filters</button></section>
+<p id="notice" role="status"></p><div class="grid" id="grid" aria-label="Equipment inventory"></div></section>
+<section class="history employees" id="employees" aria-labelledby="employees-title"><div class="history-heading"><h2 id="employees-title">Employees</h2><p class="muted" id="employee-count" aria-live="polite"></p></div><label class="field">Search employees<input type="search" id="employee-search" placeholder="Search by name, department, ID, or email"></label><div class="staff-grid" id="employee-list"></div></section><section class="history" id="history" aria-labelledby="history-title"><div class="history-heading"><h2 id="history-title">Activity history</h2><p class="muted" id="history-count" aria-live="polite"></p></div><ul id="logs"></ul><button type="button" class="soft" id="show-history" aria-controls="logs" aria-expanded="false" hidden>Show all activity</button></section>
+<footer class="muted"><span>Changes are saved in this browser.</span><a href="PHOTO-CREDITS.html">Photo credits</a></footer>
+<dialog aria-labelledby="dialog-title" id="dialog"><form id="operation"><h2 id="dialog-title"></h2><p id="dialog-item"></p><div id="loan-fields"><div class="field"><label for="borrower">Borrower</label><select id="borrower"><option value="">Select an employee</option></select></div><label class="field">Return due date<input type="date" id="due"></label></div><div class="field"><label for="operator">Processed by</label><select id="operator" required></select></div><p class="warn" id="error" role="alert"></p><div class="actions"><button type="button" class="soft" id="cancel">Cancel</button><button type="submit" id="confirm"></button></div></form></dialog>
+<dialog class="profile" id="profile" aria-labelledby="profile-name"><div class="profile-top"><img id="profile-photo" alt="" width="78" height="78"><div><h2 id="profile-name" tabindex="-1" autofocus></h2><p class="muted" id="profile-dept"></p></div></div><dl><div><dt>Employee ID</dt><dd id="profile-id"></dd></div><div><dt>Hire date</dt><dd id="profile-hire"></dd></div><div class="profile-email"><dt>Work email</dt><dd id="profile-email"></dd></div></dl>
+<h3 id="profile-loans-title">Current loans</h3><ul id="profile-loans" aria-labelledby="profile-loans-title"></ul>
+<h3 id="profile-activity-title">Recent activity</h3><ul id="profile-activity" aria-labelledby="profile-activity-title"></ul>
+<section class="reminder" id="reminder" aria-labelledby="reminder-title" hidden><h3 id="reminder-title">Overdue return reminder</h3><p>This is a draft. No email will be sent.</p><label class="field">Email draft<textarea id="reminder-draft" rows="6" readonly></textarea></label><button class="soft" id="copy-reminder" type="button">Copy draft</button><p class="muted" id="copy-status" role="status"></p></section><div class="actions"><button class="soft" id="profile-close" type="button">Close</button></div></dialog>
+</main><script>
+'use strict';
+const groups={
+ PC:['Office laptop','Computing'], PJ:['Meeting projector','Presentation'],
+ AU:['Over-ear headphones','Audio'], WC:['USB webcam','Video'],
+ KB:['Wireless keyboard','Accessories'], MS:['Wireless mouse','Accessories'],
+ MN:['Office monitor','Displays']
+};
+const rooms=['IT storeroom','Conference Room A','Training Room','Admin Office','Media Cabinet','Operations Desk'];
+const inventoryPhotos=[
+ ["PC-001", "Dell", "Silver"],
+ ["PC-002", "Lenovo", "Black"],
+ ["PC-003", "HP", "Silver"],
+ ["PC-004", "Lenovo", "Black"],
+ ["PC-005", "Dell", "Black / Silver"],
+ ["PC-006", "HP", "Silver"],
+ ["PJ-001", "Epson", "White"],
+ ["PJ-002", "BenQ", "White"],
+ ["PJ-003", "Optoma", "White"],
+ ["PJ-004", "BenQ", "White"],
+ ["AU-001", "Skullcandy", "Black"],
+ ["AU-002", "Bose", "Black"],
+ ["AU-003", "Sennheiser", "Black"],
+ ["AU-004", "Sennheiser", "Black"],
+ ["AU-005", "Bose", "Silver / Black"],
+ ["WC-001", "Logitech", "Black"],
+ ["WC-002", "Microsoft", "Black"],
+ ["WC-003", "Logitech", "Black"],
+ ["WC-004", "Logitech", "Black"],
+ ["KB-001", "Logitech", "Black"],
+ ["KB-002", "Apple", "Silver / White"],
+ ["KB-003", "Logitech", "Black"],
+ ["KB-004", "Logitech", "Black"],
+ ["MS-001", "Logitech", "Blue"],
+ ["MS-002", "Microsoft", "Black"],
+ ["MS-003", "Logitech", "Graphite"],
+ ["MS-004", "Microsoft", "Red / Black"],
+ ["MS-005", "Logitech", "Black"],
+ ["MN-001", "Dell", "Black"],
+ ["MN-002", "LG", "Black"],
+ ["MN-003", "Dell", "Black"],
+ ["MN-004", "Generic", "Black"]
+];
+const assets=inventoryPhotos.map(([id,brand,color])=>{
+ const code=id.split('-')[0], [name,category]=groups[code];
+ const room=(Number(id.split('-')[1])-1+Object.keys(groups).indexOf(code))%rooms.length;
+ return {id,name,category,brand,color,photo:id,location:rooms[room]};
+});
+const employees=[
+ ['Alex Rivera','Operations'],['Sam Reyes','IT'],['Jamie Cruz','Finance'],['Paolo Santos','Sales'],['Mara Villanueva','HR'],['Nico Garcia','IT'],['Lea Ramos','Marketing'],['Chris Mendoza','Operations'],['Kai Torres','Design'],['Bianca Lim','Sales'],['Gab Aquino','Admin'],['Andrea Diaz','HR'],['Miguel Flores','Training'],['Bea Tan','Design'],['Luis Navarro','Finance'],['Trisha Dizon','Admin'],['Marco Bautista','Marketing'],['Rina Mercado','Training']];
+const hires=['2021-02-08','2019-07-15','2022-06-20','2020-03-02','2018-09-03','2023-04-10','2024-01-15','2017-08-21','2024-05-06','2021-10-18','2019-11-11','2022-03-14','2020-08-17','2023-09-11','2016-01-04','2024-08-19','2022-11-07','2023-02-20'];
+const people=employees.map(([name,department],i)=>{
+ const id='EMP-'+String(i+1).padStart(3,'0');return {id,name,department,hire:hires[i],email:name.toLowerCase().replaceAll(' ','.')+'@equipmentdesk.example',portrait:'portraits/'+id+'.jpg'};
+});
+const peopleByName=new Map(people.map(person=>[person.name,person]));
+const labels={available:'Available',loaned:'Checked out',overdue:'Overdue'};
+const key='group5-equipment-desk-v2';
+const $=id=>document.getElementById(id);
+const date=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
+const operators=['Gab Aquino','Sam Reyes','Nico Garcia','Trisha Dizon'];
+const initialLoans=[
+ ['PC-002',1,2],['PC-004',3,-3],['PJ-002',4,3],['PJ-004',5,-1],['AU-001',2,-6],
+ ['AU-005',6,5],['WC-002',7,4],['KB-002',8,1],['MS-002',2,-2],['MN-002',9,8],['MN-004',10,7]
+];
+function past(day,hour,minute){const d=new Date(date(day)+'T12:00:00');d.setHours(hour,minute,0,0);return d.toISOString();}
+function seed(){
+ const loans=Object.fromEntries(initialLoans.map(([id,e,offset])=>[id,{person:employees[e][0],due:date(offset)}]));
+ const history=initialLoans.map(([id,e,offset],i)=>({kind:'checkout',id,person:employees[e][0],due:date(offset),by:operators[i%operators.length],at:past(Math.min(-1,offset-3),9+i%7,i*5%60)}));
+ const completed=[['PC-003',13,-13,-10],['PJ-001',11,-9,-4],['AU-003',14,-6,-3],['MS-004',16,-5,-1]];
+ for(const [i,[id,e,out,back]] of completed.entries()){
+  const person=employees[e][0],due=date(out+4);
+  history.push({kind:'checkout',id,person,due,by:operators[i],at:past(out,10,10+i*5)},{kind:'return',id,person,due,by:operators[(i+1)%operators.length],at:past(back,15,15+i*5)});
+ }
+ return {loans,history:history.sort((a,b)=>b.at.localeCompare(a.at))};
+}
+function read(){try{const s=JSON.parse(localStorage.getItem(key));if(s&&s.loans&&Array.isArray(s.history)&&Object.entries(s.loans).every(([id,l])=>assets.some(a=>a.id===id)&&l&&typeof l.person==='string'&&typeof l.due==='string'))return s;}catch{}return seed();}
+let state=read(),current=null,mode='',allHistory=false;
+function save(){
+ let stored=true;try{localStorage.setItem(key,JSON.stringify(state));}catch{stored=false;}
+ $('storage-warning').hidden=stored;return stored;
+}
+function status(a){const l=state.loans[a.id];return !l?'available':l.due<date()?'overdue':'loaned';}
+function add(parent,tag,value,cls){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;parent.append(e);return e;}
+function personLink(parent,name,withPhoto=false,subtitle=''){
+ const info=peopleByName.get(name);
+ if(!info){add(parent,'strong',name);return;}
+ const button=add(parent,'button',undefined,'person-link');button.type='button';
+ button.setAttribute('aria-label','Open profile for '+name);button.setAttribute('aria-haspopup','dialog');
+ if(withPhoto){const img=add(button,'img',undefined,'person-avatar');img.src=info.portrait;img.alt='';img.loading='lazy';img.width=28;img.height=28;}
+ const copy=add(button,'span');add(copy,'span',name,'person-name');
+ if(subtitle)add(copy,'span',subtitle,'person-meta');
+ button.onclick=()=>showProfile(info);return button;
+}
+function renderEmployees(){
+ const list=$('employee-list'),query=$('employee-search').value.trim().toLowerCase().split(/\s+/);
+ const shown=people.filter(e=>query.every(q=>[e.id,e.name,e.department,e.email].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
+ list.replaceChildren();$('employee-count').textContent=shown.length+' of '+people.length+' employees';
+ for(const e of shown)personLink(list,e.name,true,e.department+' · '+e.id);
+ if(!shown.length)add(list,'p','No matching employees.','muted');
+}
+function prepareReminder(person,loans){
+ const overdue=loans.filter(a=>status(a)==='overdue'),draft=$('reminder-draft');
+ $('reminder').hidden=!overdue.length;$('copy-status').textContent='';
+ draft.value=!overdue.length?'':[
+  'To: '+person.email,'Subject: Overdue equipment return','',
+  'Hi '+person.name.split(' ')[0]+',','',
+  'The following equipment is overdue for return:',
+  ...overdue.map(a=>'- '+a.id+' · '+a.name+' (due '+pretty(state.loans[a.id].due)+')'),
+  '', 'Please return '+(overdue.length===1?'it':'these items')+' to the Equipment Desk, or let us know if you need more time.',
+  '', 'Thank you,','Equipment Desk'
+ ].join('\n');
+}
+$('copy-reminder').onclick=async()=>{
+ const draft=$('reminder-draft');
+ try{await navigator.clipboard.writeText(draft.value);$('copy-status').textContent='Draft copied.';}
+ catch{draft.focus();draft.select();$('copy-status').textContent='Draft selected. Press Ctrl+C or Command+C to copy.';}
+};
+function showProfile(e,showDraft=false){
+ const modal=$('profile');$('profile-photo').src=e.portrait;$('profile-photo').alt='Portrait of '+e.name;
+ $('profile-name').textContent=e.name;$('profile-dept').textContent=e.department;$('profile-id').textContent=e.id;$('profile-hire').textContent=pretty(e.hire);$('profile-email').textContent=e.email;
+ const list=$('profile-loans');list.replaceChildren();
+ const loans=assets.filter(a=>state.loans[a.id]?.person===e.name).sort((a,b)=>state.loans[a.id].due.localeCompare(state.loans[b.id].due));
+ for(const a of loans){
+  const l=state.loans[a.id],row=add(list,'li');
+  add(row,'strong',a.id+' · '+a.name);add(row,'span',' · Due '+pretty(l.due));
+  if(status(a)==='overdue')add(row,'span',' · Overdue','overdue-note');
+  const button=add(row,'button','View item','soft');button.type='button';
+  button.onclick=()=>{modal.close();$('filter').value='all';$('search').value=a.id;render();focusInventory(a.id);};
+ }
+ if(!loans.length)add(list,'li','No equipment currently checked out.','muted');
+ const log=$('profile-activity');log.replaceChildren();
+ for(const ev of state.history.filter(x=>x&&typeof x==='object'&&(x.person===e.name||x.by===e.name)&&Number.isFinite(Date.parse(x.at))).slice(0,5)){
+  const label=ev.kind==='return'?'Return':'Checkout';
+  add(log,'li',label+' · '+ev.id+' · '+(ev.person===e.name?'Borrower':'Processed')+' · '+activityTime.format(new Date(ev.at)));
+ }
+ if(!log.children.length)add(log,'li','No recent transactions.','muted');
+ prepareReminder(e,loans);modal.showModal();modal.scrollTop=0;
+ if(showDraft&&!$('reminder').hidden)$('copy-reminder').focus();else $('profile-name').focus({preventScroll:true});
+}
+$('profile-close').onclick=()=>$('profile').close();
+$('employee-search').oninput=renderEmployees;
+function focusInventory(assetId){
+ const title=$('inventory-title');const card=assetId?document.getElementById('asset-'+assetId):null;if(card){card.classList.add('located');card.focus({preventScroll:true});}else title.focus({preventScroll:true});
+ $('inventory').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ const el=$('tools');el.classList.remove('filters-flash');void el.offsetWidth;el.classList.add('filters-flash');
+ $('grid').classList.remove('enter');void $('grid').offsetWidth;$('grid').classList.add('enter');
+}
+function showStatus(s){$('search').value='';$('filter').value=s;render();focusInventory();}
+const counts=Object.fromEntries(Object.entries(labels).map(([s,label])=>{
+ const el=add($('stats'),'button',undefined,'stat');el.type='button';el.dataset.state=s;el.setAttribute('aria-controls','grid');
+ const count=add(el,'b','0');add(el,'span',label);add(el,'span','View items ↓','hint');el.onclick=()=>showStatus(s);return [s,{el,count}];
+}));
+for(const [name,dept] of employees.slice().sort((a,b)=>a[0].localeCompare(b[0]))){const opt=add($('borrower'),'option',name+' · '+dept);opt.value=name;}
+for(const name of operators){const opt=add($('operator'),'option',name);opt.value=name;}
+const pretty=d=>new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',year:'numeric'}).format(new Date(d+'T12:00:00'));
+const dayNumber=d=>Date.parse(d+'T00:00:00Z')/86400000;
+function showOverdue(){
+ const list=$('overdue-list');list.replaceChildren();
+ const late=assets.filter(a=>status(a)==='overdue').sort((a,b)=>state.loans[a.id].due.localeCompare(state.loans[b.id].due));
+ $('overdue').hidden=!late.length;const people=new Set(late.map(a=>state.loans[a.id].person)).size;
+ $('overdue-summary').textContent=late.length+' overdue '+(late.length===1?'item':'items')+' across '+people+' '+(people===1?'employee':'employees')+'.';
+ for(const a of late){const l=state.loans[a.id];const row=add(list,'li');personLink(row,l.person,true);add(row,'span',a.name+' · '+a.id);
+  const days=dayNumber(date())-dayNumber(l.due);add(row,'span',days+' '+(days===1?'day':'days')+' late','late');
+  const actions=add(row,'span',undefined,'row-actions');const btn=add(actions,'button','View item');btn.type='button';btn.setAttribute('aria-label','View overdue item '+a.id);
+  btn.onclick=()=>{$('filter').value='overdue';$('search').value=a.id;render();focusInventory(a.id);};
+  const person=peopleByName.get(l.person);
+  if(person){const reminder=add(actions,'button','Return reminder');reminder.type='button';
+   reminder.setAttribute('aria-label','Draft return reminder for '+l.person+' ('+a.id+')');
+   reminder.onclick=()=>showProfile(person,true);}
+ }
+}
+const activityTime=new Intl.DateTimeFormat('en-PH',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+function renderHistory(){
+ const list=$('logs'),total=state.history.length,limit=8;
+ list.replaceChildren();
+ $('history-count').textContent=total+(total===1?' transaction':' transactions');
+ if(!total)add(list,'li','No activity yet.','legacy muted');
+ for(const log of (allHistory?state.history:state.history.slice(0,limit))){
+  if(typeof log==='string'){add(list,'li',log,'legacy');continue;}
+  if(!log||!['checkout','return'].includes(log.kind)||!Number.isFinite(Date.parse(log.at)))continue;
+  const el=add(list,'li'),event=add(el,'div'),ret=log.kind==='return';
+  add(event,'span',ret?'Returned':'Checked out','badge '+(ret?'available':'loaned'));
+  const timestamp=add(event,'time',activityTime.format(new Date(log.at)),'event-time event-meta');
+  timestamp.dateTime=log.at;timestamp.style.display='block';
+  const item=add(el,'div',undefined,'event-item');
+  add(item,'strong',assets.find(a=>a.id===log.id)?.name??log.id);add(item,'span',log.id,'event-meta');
+  const person=add(el,'div',undefined,'event-person');personLink(person,log.person,true);add(person,'span','Borrower','event-meta');
+  const staff=add(el,'div',undefined,'event-staff');personLink(staff,log.by);add(staff,'span','Processed by','event-meta');
+ }
+ const more=$('show-history');more.hidden=total<=limit;
+ more.textContent=allHistory?'Show recent activity':'Show all '+total+' transactions';
+ more.setAttribute('aria-expanded',String(allHistory));
+}
+$('show-history').onclick=()=>{allHistory=!allHistory;renderHistory();};
+function render(){
+ const filter=$('filter').value;for(const [s,{el,count}] of Object.entries(counts)){count.textContent=assets.filter(a=>status(a)===s).length;el.setAttribute('aria-pressed',String(s===filter));}
+ showOverdue();const words=$('search').value.trim().toLowerCase().split(/\s+/);
+ const shown=assets.filter(a=>{const l=state.loans[a.id];return (filter==='all'||filter===status(a))&&words.every(w=>[a.id,a.name,a.category,a.brand,a.color,a.location,l?.person].join(' ').toLowerCase().includes(w));});
+ $('result-count').textContent=shown.length+' of '+assets.length+' assets';$('grid').replaceChildren();
+ for(const a of shown){const s=status(a),l=state.loans[a.id];const c=add($('grid'),'article',undefined,'card');c.id='asset-'+a.id;c.tabIndex=-1;const img=add(c,'img',undefined,'art');img.src='photos/'+a.photo+'.jpg';img.alt=a.brand+' '+a.name.toLowerCase()+' ('+a.id+')';img.loading='lazy';img.dataset.photo=a.photo;
+  const p=add(c,'div',undefined,'pad');add(p,'span',a.id,'asset-id');add(p,'h3',a.name);add(p,'p',a.brand+' · '+a.color,'muted');add(p,'p',a.location,'location');add(p,'span',labels[s],'badge '+s);
+  const loan=add(p,'div',undefined,'loan');if(l){personLink(loan,l.person);add(loan,'p','Due '+pretty(l.due));}else add(loan,'p','Ready to check out');
+  const btn=add(p,'button',l?'Return':'Check out');btn.type='button';btn.setAttribute('aria-label',(l?'Return ':'Check out ')+a.id);btn.onclick=()=>open(a);}
+ if(!shown.length)add($('grid'),'p','No matching equipment. Try another search or status.','muted');
+ renderHistory();
+}
+function open(a){current=a;mode=state.loans[a.id]?'return':'checkout';const l=state.loans[a.id];$('dialog-title').textContent=l?'Return equipment':'Check out equipment';$('dialog-item').textContent=a.id+' · '+a.name+(l?' · Borrowed by '+l.person:'');$('loan-fields').hidden=!!l;$('borrower').required=!l;$('due').required=!l;$('borrower').value='';$('due').min=date();$('due').value=date(1);$('operator').value=operators[0];$('error').textContent='';$('confirm').textContent=l?'Confirm return':'Confirm checkout';$('dialog').showModal();(l?$('confirm'):$('borrower')).focus();}
+$('operation').onsubmit=e=>{
+ e.preventDefault();if(!current)return;
+ const a=current,by=$('operator').value,at=new Date().toISOString();
+ if(!operators.includes(by)){$('error').textContent='Select the staff member processing this transaction.';return;}
+ let line,loandata;
+ if(mode==='return'){
+  loandata=state.loans[a.id];if(!loandata)return;
+  delete state.loans[a.id];line=a.id+' returned by '+loandata.person+' and available.';
+ }else{
+  const person=$('borrower').value,due=$('due').value;
+  if(!employees.some(e=>e[0]===person)||!due||due<date()||state.loans[a.id]){$('error').textContent='Select a borrower and a valid return date for an available item.';return;}
+  loandata=state.loans[a.id]={person,due};line=a.id+' checked out to '+person+'.';
+ }
+ state.history.unshift({kind:mode,id:a.id,person:loandata.person,due:loandata.due,by,at});
+ $('dialog').close();current=null;save();render();$('notice').textContent=line;
+ const btn=[...$('grid').querySelectorAll('button')].find(b=>['Return '+a.id,'Check out '+a.id].includes(b.getAttribute('aria-label')));(btn||$('search')).focus();
+};
+$('cancel').onclick=()=>$('dialog').close();
+$('search').oninput=render;$('filter').onchange=render;$('clear').onclick=()=>{$('search').value='';$('filter').value='all';render();$('search').focus();};
+$('reset').onclick=()=>{if(!window.confirm('Restore the original equipment records and sample activity? Changes you made will be removed.'))return;state=seed();allHistory=false;const stored=save();$('search').value='';$('filter').value='all';render();$('employee-search').value='';renderEmployees();$('notice').textContent=stored?'Equipment records reset.':'Equipment records reset for this session. Browser storage is unavailable.';};
+save();render();renderEmployees();
+</script></body></html>
